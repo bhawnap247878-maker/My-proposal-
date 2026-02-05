@@ -1,0 +1,153 @@
+proposal day 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special ❤️</title>
+    <style>
+        body {
+            background-color: #ffe5ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.3);
+            z-index: 10;
+            max-width: 400px;
+        }
+
+        h1 { color: #ff4d6d; font-size: 1.8rem; }
+        
+        /* Music Control Button */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { 
+            background-color: #fb6f92; 
+            color: pink; 
+            position: absolute;
+        }
+
+        #success { display: none; }
+    </style>
+</head>
+<body onclick="playMusicOnce()">
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/07/Rain-and-Flowers-chosic.com_.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()">🎵</div>
+
+    <div id="container">
+        <div id="main-content">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJmYm94bmRwam53ZWp3eGZ3bmR3bmR3bmR3bmR3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v3GkkpY78T4OndFkUr/giphy.gif" width="150">
+            <h1>Sunno... ❤️</h1>
+            <p>Will you be my Valentine and make me the luckiest person?</p>
+            
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">Haan! 🥰</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Nahi 🥺</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmRhMG96bmRwam53ZWp3eGZ3bmR3bmR3bmR3bmR3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBpHW2lzf3s99eT/giphy.gif" width="150">
+            <h1>I Love You! ❤️</h1>
+            <p>Best Valentine's Day ever! 🌹✨</p>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        let musicStarted = false;
+
+        function playMusicOnce() {
+            if (!musicStarted) {
+                music.play();
+                musicStarted = true;
+            }
+        }
+
+        function toggleMusic() {
+            if (music.paused) music.play();
+            else music.pause();
+        }
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.body.style.backgroundColor = "#ffccd5";
+            // Confetti effect could be added here!
+        }
+    </script>// Ye raha 'const questions' wala section:
+const questions = [
+    { 
+        q: "Jab hum pehli baar mile the, tumhe sabse pehle mujhme kya achha laga tha?", 
+        options: ["Tumhari Smile", "Tumhari Baatein", "Tumhara Style", "Sab kuch!"], 
+        correct: 4 // Aap apne hisaab se correct option number badal sakte hain (0,1,2,3)
+    },
+    { 
+        q: "Agar humein apni perfect date spend karni ho, toh wo kahan hogi?", 
+        options: ["Cozy movie night", "Candlelight dinner", "Long drive", "Pahadon mein Sunset"], 
+        correct: 4 
+    },
+    { 
+        q: "Kya tum jaanti ho ki mera din sabse zyada special kab banta hai?", 
+        options: ["Jab tumhara message aaye", "Jab hum milte hain", "Jab tum hasti ho", "Always!"], 
+        correct: 0 
+    }
+];
+
+</body>
+</html>
